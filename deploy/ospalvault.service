@@ -1,0 +1,19 @@
+[Unit]
+Description=OSPal Vault Immutable Session Audit Server
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=ospalvault
+Group=ospalvault
+WorkingDirectory=/opt/ospalvault/webapp
+EnvironmentFile=/opt/ospalvault/config/webapp.env
+ExecStart=/usr/bin/env -S PYTHONDONTWRITEBYTECODE=1 python3 /opt/ospalvault/webapp/backend/server.py
+Restart=on-failure
+RestartSec=4
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="OSPal Vault">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#1f2428" stroke="#00d977" stroke-width="3"/>
+  <path d="M32 13 16 19.5V31c0 10.4 6.8 18.7 16 21.5 9.2-2.8 16-11.1 16-21.5V19.5L32 13z" fill="#14181b" stroke="#00d977" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M23 27h8m-8 6h18m-18 6h12" stroke="#f4f6f8" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="40" cy="27" r="3" fill="#cc3333"/>
+</svg>

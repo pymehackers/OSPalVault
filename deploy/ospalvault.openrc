@@ -1,0 +1,29 @@
+#!/sbin/openrc-run
+
+name="ospalvault"
+description="OSPal Vault Immutable Session Audit Server"
+supervisor="supervise-daemon"
+command="/usr/bin/python3"
+command_args="-B /opt/ospalvault/webapp/backend/server.py"
+command_user="ospalvault:ospalvault"
+directory="/opt/ospalvault/webapp"
+respawn_delay=4
+umask=0077
+output_log="/opt/ospalvault/logs/webapp.log"
+error_log="/opt/ospalvault/logs/error.log"
+
+depend() {
+  need net postgresql
+  after firewall
+}
+
+start_pre() {
+  checkpath --directory --owner ospalvault:ospalvault --mode 0750 /opt/ospalvault/logs
+  checkpath --file --owner ospalvault:ospalvault --mode 0640 /opt/ospalvault/logs/webapp.log
+  checkpath --file --owner ospalvault:ospalvault --mode 0640 /opt/ospalvault/logs/error.log
+  if [ -f /opt/ospalvault/config/webapp.env ]; then
+    set -a
+    . /opt/ospalvault/config/webapp.env
+    set +a
+  fi
+}
